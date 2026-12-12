@@ -16,8 +16,10 @@ WORKDIR /app
 
 RUN useradd --system --no-create-home bfts
 COPY --from=build /app/target/bfts-0.0.1-SNAPSHOT.jar app.jar
+COPY start.sh start.sh
+RUN sed -i 's/\r$//' start.sh && chmod +x start.sh
 USER bfts
 
 ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=70 -XX:+UseSerialGC -Xss512k"
 EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+ENTRYPOINT ["/app/start.sh"]
